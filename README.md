@@ -31,7 +31,7 @@ La infraestructura se despliega en el nodo Proxmox VE `marisma001` sobre una LAN
 
 > Los puertos de exportación de métricas (`9100`, `9115` y `9104`) permanecen filtrados por UFW para aceptar peticiones únicamente desde `10.4.100.10`.
 
-![Arquitectura Lógica y Topología de Red](docs/arquitectura/03_arquitectura_red.jpg)
+![Arquitectura Lógica y Topología de Red](docs/arquitectura/03_arquitectura_red.png)
 
 ---
 
