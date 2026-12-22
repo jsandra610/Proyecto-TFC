@@ -1,0 +1,24 @@
+global:
+  resolve_timeout: 1m
+
+route:
+  receiver: 'telegram-tfc'
+  group_by: ['alertname', 'severity']
+  group_wait: 5s
+  group_interval: 15s
+  repeat_interval: 1h
+
+receivers:
+  - name: 'telegram-tfc'
+    telegram_configs:
+      - bot_token: 'PEGA_AQUI_TU_BOT_TOKEN'
+        chat_id: 123456789
+        parse_mode: 'HTML'
+        send_resolved: true
+        message: |
+          {{ if eq .Status "firing" }}🔴 <b>ALERTA FIRING</b>{{ else }}🟢 <b>RECUPERADO (RESOLVED)</b>{{ end }}
+          {{ range .Alerts }}
+          <b>Alerta:</b> {{ .Labels.alertname }} ({{ .Labels.severity }})
+          <b>Resumen:</b> {{ .Annotations.summary }}
+          <b>Detalle:</b> {{ .Annotations.description }}
+          {{ end }}
