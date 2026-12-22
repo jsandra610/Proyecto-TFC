@@ -1,0 +1,26 @@
+# Archivos reales con secretos (solo se suben los .example)
+alertmanager.yml
+config/alertmanager/alertmanager.yml
+.mysqld_exporter.cnf
+mysqld_exporter.cnf
+config/exporters/.mysqld_exporter.cnf
+config/exporters/mysqld_exporter.cnf
+
+# Variables de entorno, claves y copias temporales
+.env
+*.env
+*.key
+*.pem
+*.bak
+secrets/
+
+# Volcados y backups pesados (Sprint 4 - DRP)
+*.tar.zst
+*.tar.gz
+*.sql.gz
+*.log
+
+# Archivos locales del sistema operativo y editor
+.DS_Store
+Thumbs.db
+.vscode/
